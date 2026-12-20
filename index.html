@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PrismaCalc — a functional, animated calculator crafted purely with HTML5 and CSS3. Zero JavaScript.">
+  <title>PrismaCalc — Pure HTML &amp; CSS Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <form class="calc-app" autocomplete="off">
+    <!-- ============================================================
+         PURE CSS STATE STORE (ZERO JAVASCRIPT)
+         All radios/checkboxes sit as direct siblings before UI
+         so CSS ~ combinators drive themes, math, and keypad layers.
+         The AC button is a native <button type="reset">!
+         ============================================================ -->
+
+    <!-- Theme selector radios -->
+    <input type="radio" name="theme" id="theme-aurora" class="sr-only" checked>
+    <input type="radio" name="theme" id="theme-sunset" class="sr-only">
+    <input type="radio" name="theme" id="theme-cyber" class="sr-only">
+    <input type="radio" name="theme" id="theme-daylight" class="sr-only">
+
+    <!-- Place-value slot selector radios -->
+    <input type="radio" name="place" id="place-h" class="sr-only">
+    <input type="radio" name="place" id="place-t" class="sr-only">
+    <input type="radio" name="place" id="place-o" class="sr-only" checked>
+
+    <!-- Operator selector radios -->
+    <input type="radio" name="op" id="op-none" class="sr-only" checked>
+    <input type="radio" name="op" id="op-add" class="sr-only">
+    <input type="radio" name="op" id="op-sub" class="sr-only">
+    <input type="radio" name="op" id="op-mul" class="sr-only">
+    <input type="radio" name="op" id="op-div" class="sr-only">
+    <input type="radio" name="op" id="op-mod" class="sr-only">
+
+    <!-- Equals view toggle -->
+    <input type="checkbox" id="eq-toggle" class="sr-only">
+
+    <!-- Operand A: Hundreds (0-9) -->
+    <input type="radio" name="ah" id="ah-0" class="sr-only" checked>
+    <input type="radio" name="ah" id="ah-1" class="sr-only">
+    <input type="radio" name="ah" id="ah-2" class="sr-only">
+    <input type="radio" name="ah" id="ah-3" class="sr-only">
+    <input type="radio" name="ah" id="ah-4" class="sr-only">
+    <input type="radio" name="ah" id="ah-5" class="sr-only">
+    <input type="radio" name="ah" id="ah-6" class="sr-only">
+    <input type="radio" name="ah" id="ah-7" class="sr-only">
+    <input type="radio" name="ah" id="ah-8" class="sr-only">
+    <input type="radio" name="ah" id="ah-9" class="sr-only">
+
+    <!-- Operand A: Tens (0-9) -->
+    <input type="radio" name="at" id="at-0" class="sr-only" checked>
+    <input type="radio" name="at" id="at-1" class="sr-only">
+    <input type="radio" name="at" id="at-2" class="sr-only">
+    <input type="radio" name="at" id="at-3" class="sr-only">
+    <input type="radio" name="at" id="at-4" class="sr-only">
+    <input type="radio" name="at" id="at-5" class="sr-only">
+    <input type="radio" name="at" id="at-6" class="sr-only">
+    <input type="radio" name="at" id="at-7" class="sr-only">
+    <input type="radio" name="at" id="at-8" class="sr-only">
+    <input type="radio" name="at" id="at-9" class="sr-only">
+
+    <!-- Operand A: Ones (0-9) -->
+    <input type="radio" name="ao" id="ao-0" class="sr-only" checked>
+    <input type="radio" name="ao" id="ao-1" class="sr-only">
+    <input type="radio" name="ao" id="ao-2" class="sr-only">
+    <input type="radio" name="ao" id="ao-3" class="sr-only">
+    <input type="radio" name="ao" id="ao-4" class="sr-only">
+    <input type="radio" name="ao" id="ao-5" class="sr-only">
+    <input type="radio" name="ao" id="ao-6" class="sr-only">
+    <input type="radio" name="ao" id="ao-7" class="sr-only">
+    <input type="radio" name="ao" id="ao-8" class="sr-only">
+    <input type="radio" name="ao" id="ao-9" class="sr-only">
+
+    <!-- Operand B: Hundreds (0-9) -->
+    <input type="radio" name="bh" id="bh-0" class="sr-only" checked>
+    <input type="radio" name="bh" id="bh-1" class="sr-only">
+    <input type="radio" name="bh" id="bh-2" class="sr-only">
+    <input type="radio" name="bh" id="bh-3" class="sr-only">
+    <input type="radio" name="bh" id="bh-4" class="sr-only">
+    <input type="radio" name="bh" id="bh-5" class="sr-only">
+    <input type="radio" name="bh" id="bh-6" class="sr-only">
+    <input type="radio" name="bh" id="bh-7" class="sr-only">
+    <input type="radio" name="bh" id="bh-8" class="sr-only">
+    <input type="radio" name="bh" id="bh-9" class="sr-only">
+
+    <!-- Operand B: Tens (0-9) -->
+    <input type="radio" name="bt" id="bt-0" class="sr-only" checked>
+    <input type="radio" name="bt" id="bt-1" class="sr-only">
+    <input type="radio" name="bt" id="bt-2" class="sr-only">
+    <input type="radio" name="bt" id="bt-3" class="sr-only">
+    <input type="radio" name="bt" id="bt-4" class="sr-only">
+    <input type="radio" name="bt" id="bt-5" class="sr-only">
+    <input type="radio" name="bt" id="bt-6" class="sr-only">
+    <input type="radio" name="bt" id="bt-7" class="sr-only">
+    <input type="radio" name="bt" id="bt-8" class="sr-only">
+    <input type="radio" name="bt" id="bt-9" class="sr-only">
+
+    <!-- Operand B: Ones (0-9) -->
+    <input type="radio" name="bo" id="bo-0" class="sr-only" checked>
+    <input type="radio" name="bo" id="bo-1" class="sr-only">
+    <input type="radio" name="bo" id="bo-2" class="sr-only">
+    <input type="radio" name="bo" id="bo-3" class="sr-only">
+    <input type="radio" name="bo" id="bo-4" class="sr-only">
+    <input type="radio" name="bo" id="bo-5" class="sr-only">
+    <input type="radio" name="bo" id="bo-6" class="sr-only">
+    <input type="radio" name="bo" id="bo-7" class="sr-only">
+    <input type="radio" name="bo" id="bo-8" class="sr-only">
+    <input type="radio" name="bo" id="bo-9" class="sr-only">
+
+    <!-- ============================================================
+         ANIMATED AMBIENT BACKGROUND SCENE
+         ============================================================ -->
+    <div class="bg-scene" aria-hidden="true">
+      <div class="aurora-orb orb-1"></div>
+      <div class="aurora-orb orb-2"></div>
+      <div class="aurora-orb orb-3"></div>
+      <div class="bg-grid"></div>
+      <div class="floating-glyphs">
+        <span class="glyph g1">+</span>
+        <span class="glyph g2">÷</span>
+        <span class="glyph g3">×</span>
+        <span class="glyph g4">−</span>
+        <span class="glyph g5">=</span>
+        <span class="glyph g6">%</span>
+        <span class="glyph g7">π</span>
+        <span class="glyph g8">√</span>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         CENTERED STAGE: THEME SWITCHER + CALCULATOR
+         ============================================================ -->
+    <main class="stage">
+      <nav class="theme-switcher" aria-label="Color theme">
+        <label for="theme-aurora" class="theme-pill pill-aurora">
+          <span class="swatch"></span>Aurora
+        </label>
+        <label for="theme-sunset" class="theme-pill pill-sunset">
+          <span class="swatch"></span>Sunset
+        </label>
+        <label for="theme-cyber" class="theme-pill pill-cyber">
+          <span class="swatch"></span>Cyber
+        </label>
+        <label for="theme-daylight" class="theme-pill pill-daylight">
+          <span class="swatch"></span>Light
+        </label>
+      </nav>
+
+      <div class="calc-frame">
+        <div class="calc-card">
+          <!-- Top status bar -->
+          <div class="calc-topbar">
+            <div class="status-indicator">
+              <span class="status-dot"></span>
+              <span class="status-label status-a">1ST NUMBER</span>
+              <span class="status-label status-b">2ND NUMBER</span>
+              <span class="status-label status-eq">EVALUATED</span>
+            </div>
+            <div class="live-chip">
+              <span class="live-prefix">PREVIEW</span>
+              <span class="live-val">
+                <span class="res-add"></span>
+                <span class="res-sub"></span>
+                <span class="res-mul"></span>
+                <span class="res-mod"></span>
+                <span class="res-div"><span class="div-int"></span><span class="div-frac">.<span class="div-d1"></span><span class="div-d2"></span></span></span>
+                <span class="res-err">÷0!</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Glass Display Screen -->
+          <section class="display" aria-label="Calculator display">
+            <div class="display-glare" aria-hidden="true"></div>
+
+            <!-- Expression Row (clickable digits!) -->
+            <div class="expr-row">
+              <span class="operand operand-a">
+                <label for="place-h" class="digit digit-ah" title="Edit hundreds digit"></label>
+                <label for="place-t" class="digit digit-at" title="Edit tens digit"></label>
+                <label for="place-o" class="digit digit-ao" title="Edit ones digit"></label>
+              </span>
+
+              <span class="op-symbol">
+                <span class="sym-add">+</span>
+                <span class="sym-sub">−</span>
+                <span class="sym-mul">×</span>
+                <span class="sym-div">÷</span>
+                <span class="sym-mod">%</span>
+              </span>
+
+              <span class="operand operand-b">
+                <label for="place-h" class="digit digit-bh" title="Edit hundreds digit"></label>
+                <label for="place-t" class="digit digit-bt" title="Edit tens digit"></label>
+                <label for="place-o" class="digit digit-bo" title="Edit ones digit"></label>
+              </span>
+
+              <span class="eq-symbol">=</span>
+            </div>
+
+            <!-- Main Big Readout -->
+            <div class="main-readout">
+              <!-- Active operand readout (shown before hitting =) -->
+              <div class="readout-editing">
+                <span class="big-num big-a"></span>
+                <span class="big-num big-b"></span>
+              </div>
+
+              <!-- Final result readout (shown after hitting =) -->
+              <div class="readout-result">
+                <span class="res-none"></span>
+                <span class="res-add"></span>
+                <span class="res-sub"></span>
+                <span class="res-mul"></span>
+                <span class="res-mod"></span>
+                <span class="res-div"><span class="div-int"></span><span class="div-frac">.<span class="div-d1"></span><span class="div-d2"></span></span></span>
+                <span class="res-err">Can't ÷ 0</span>
+              </div>
+            </div>
+
+            <!-- Active operator & range hint bar -->
+            <div class="display-meta">
+              <span class="meta-hint hint-a">Tap digits 0–9 • pick an operator to jump to 2nd number</span>
+              <span class="meta-hint hint-b">Tap digits 0–9 • press <strong>=</strong> to compute</span>
+              <span class="meta-hint hint-eq">Press <strong>=</strong> again to edit or <strong>AC</strong> to reset</span>
+            </div>
+          </section>
+
+          <!-- Place-Value Selector Rail -->
+          <div class="place-rail" role="group" aria-label="Select digit place value">
+            <span class="rail-caption">DIGIT</span>
+            <div class="rail-pills">
+              <label for="place-h" class="place-pill pill-h">100s</label>
+              <label for="place-t" class="place-pill pill-t">10s</label>
+              <label for="place-o" class="place-pill pill-o">1s</label>
+            </div>
+            <label for="op-none" class="edit-a-btn" title="Switch back to edit 1st number">← 1st #</label>
+          </div>
+
+          <!-- Calculator Keypad (5 × 4 grid) -->
+          <div class="keypad">
+            <!-- Row 1: AC, %, ÷, × -->
+            <button type="reset" class="key key-ac" title="All Clear (resets pure HTML form)">
+              <span class="key-inner">AC</span>
+            </button>
+            <label for="op-mod" class="key key-op key-op-mod" title="Modulo (remainder)">
+              <span class="key-inner">%</span>
+            </label>
+            <label for="op-div" class="key key-op key-op-div" title="Divide">
+              <span class="key-inner">÷</span>
+            </label>
+            <label for="op-mul" class="key key-op key-op-mul" title="Multiply">
+              <span class="key-inner">×</span>
+            </label>
+
+            <!-- Row 2: 7, 8, 9, − -->
+            <div class="key-stack">
+              <label for="ah-7" class="key key-num layer-ah">7</label>
+              <label for="at-7" class="key key-num layer-at">7</label>
+              <label for="ao-7" class="key key-num layer-ao">7</label>
+              <label for="bh-7" class="key key-num layer-bh">7</label>
+              <label for="bt-7" class="key key-num layer-bt">7</label>
+              <label for="bo-7" class="key key-num layer-bo">7</label>
+            </div>
+            <div class="key-stack">
+              <label for="ah-8" class="key key-num layer-ah">8</label>
+              <label for="at-8" class="key key-num layer-at">8</label>
+              <label for="ao-8" class="key key-num layer-ao">8</label>
+              <label for="bh-8" class="key key-num layer-bh">8</label>
+              <label for="bt-8" class="key key-num layer-bt">8</label>
+              <label for="bo-8" class="key key-num layer-bo">8</label>
+            </div>
+            <div class="key-stack">
+              <label for="ah-9" class="key key-num layer-ah">9</label>
+              <label for="at-9" class="key key-num layer-at">9</label>
+              <label for="ao-9" class="key key-num layer-ao">9</label>
+              <label for="bh-9" class="key key-num layer-bh">9</label>
+              <label for="bt-9" class="key key-num layer-bt">9</label>
+              <label for="bo-9" class="key key-num layer-bo">9</label>
+            </div>
+            <label for="op-sub" class="key key-op key-op-sub" title="Subtract">
+              <span class="key-inner">−</span>
+            </label>
+
+            <!-- Row 3: 4, 5, 6, + -->
+            <div class="key-stack">
+              <label for="ah-4" class="key key-num layer-ah">4</label>
+              <label for="at-4" class="key key-num layer-at">4</label>
+              <label for="ao-4" class="key key-num layer-ao">4</label>
+              <label for="bh-4" class="key key-num layer-bh">4</label>
+              <label for="bt-4" class="key key-num layer-bt">4</label>
+              <label for="bo-4" class="key key-num layer-bo">4</label>
+            </div>
+            <div class="key-stack">
+              <label for="ah-5" class="key key-num layer-ah">5</label>
+              <label for="at-5" class="key key-num layer-at">5</label>
+              <label for="ao-5" class="key key-num layer-ao">5</label>
+              <label for="bh-5" class="key key-num layer-bh">5</label>
+              <label for="bt-5" class="key key-num layer-bt">5</label>
+              <label for="bo-5" class="key key-num layer-bo">5</label>
+            </div>
+            <div class="key-stack">
+              <label for="ah-6" class="key key-num layer-ah">6</label>
+              <label for="at-6" class="key key-num layer-at">6</label>
+              <label for="ao-6" class="key key-num layer-ao">6</label>
+              <label for="bh-6" class="key key-num layer-bh">6</label>
+              <label for="bt-6" class="key key-num layer-bt">6</label>
+              <label for="bo-6" class="key key-num layer-bo">6</label>
+            </div>
+            <label for="op-add" class="key key-op key-op-add" title="Add">
+              <span class="key-inner">+</span>
+            </label>
+
+            <!-- Row 4: 1, 2, 3, = (spans rows 4 & 5) -->
+            <div class="key-stack">
+              <label for="ah-1" class="key key-num layer-ah">1</label>
+              <label for="at-1" class="key key-num layer-at">1</label>
+              <label for="ao-1" class="key key-num layer-ao">1</label>
+              <label for="bh-1" class="key key-num layer-bh">1</label>
+              <label for="bt-1" class="key key-num layer-bt">1</label>
+              <label for="bo-1" class="key key-num layer-bo">1</label>
+            </div>
+            <div class="key-stack">
+              <label for="ah-2" class="key key-num layer-ah">2</label>
+              <label for="at-2" class="key key-num layer-at">2</label>
+              <label for="ao-2" class="key key-num layer-ao">2</label>
+              <label for="bh-2" class="key key-num layer-bh">2</label>
+              <label for="bt-2" class="key key-num layer-bt">2</label>
+              <label for="bo-2" class="key key-num layer-bo">2</label>
+            </div>
+            <div class="key-stack">
+              <label for="ah-3" class="key key-num layer-ah">3</label>
+              <label for="at-3" class="key key-num layer-at">3</label>
+              <label for="ao-3" class="key key-num layer-ao">3</label>
+              <label for="bh-3" class="key key-num layer-bh">3</label>
+              <label for="bt-3" class="key key-num layer-bt">3</label>
+              <label for="bo-3" class="key key-num layer-bo">3</label>
+            </div>
+            <label for="eq-toggle" class="key key-eq" title="Calculate / toggle result">
+              <span class="key-inner">=</span>
+            </label>
+
+            <!-- Row 5: 0 (wide), clear active digit (⌫) -->
+            <div class="key-stack key-zero">
+              <label for="ah-0" class="key key-num layer-ah">0</label>
+              <label for="at-0" class="key key-num layer-at">0</label>
+              <label for="ao-0" class="key key-num layer-ao">0</label>
+              <label for="bh-0" class="key key-num layer-bh">0</label>
+              <label for="bt-0" class="key key-num layer-bt">0</label>
+              <label for="bo-0" class="key key-num layer-bo">0</label>
+            </div>
+            <div class="key-stack key-backspace">
+              <label for="ah-0" class="key key-clear-digit layer-ah" title="Clear hundreds digit to 0">⌫</label>
+              <label for="at-0" class="key key-clear-digit layer-at" title="Clear tens digit to 0">⌫</label>
+              <label for="ao-0" class="key key-clear-digit layer-ao" title="Clear ones digit to 0">⌫</label>
+              <label for="bh-0" class="key key-clear-digit layer-bh" title="Clear hundreds digit to 0">⌫</label>
+              <label for="bt-0" class="key key-clear-digit layer-bt" title="Clear tens digit to 0">⌫</label>
+              <label for="bo-0" class="key key-clear-digit layer-bo" title="Clear ones digit to 0">⌫</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </form>
+</body>
+</html>
